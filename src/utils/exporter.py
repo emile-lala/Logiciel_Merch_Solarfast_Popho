@@ -16,7 +16,7 @@ def export_to_pdf(scenes, file_path: str):
     printer.setOutputFileName(file_path)
     
     # Defaults
-    printer.setPageSize(QPageSize(QPageSize.PageSizeId.A4))
+    printer.setPageSize(QPageSize(QPageSize.PageSizeId.Letter))
     printer.setPageMargins(QMarginsF(0, 0, 0, 0), QPageLayout.Unit.Millimeter)
     
     painter = QPainter()

@@ -32,21 +32,22 @@ This application allows you to create SolarFast negative designs on an A4 layout
 - **Drag** to move it around.
 - **Resize**: Click and drag the **blue handles** at the corners.
 - **Zoom**: Hold **Ctrl (or Cmd)** and scroll specifically to zoom in/out of the canvas.
-- **Rotate Image**: Select an image and click **"Rotate Image (90°)"** in the sidebar.
+- **Rotate Image**: Select an image and click **"Pivoter l'Image (90°)"** in the sidebar.
+- **Delete Image**: Select an image and click **"Supprimer l'Image"** or press **Delete / Backspace** on your keyboard.
 
 ### 3. Rotate Paper
-- Click **"Rotate Paper"** to toggle between Landscape (Horizontal) and Portrait (Vertical) modes.
+- Click **"Pivoter le Papier"** to toggle between Landscape (Horizontal) and Portrait (Vertical) modes.
 - Default is Landscape.
 
 ### 4. Mockup View
-- Click **"Mockup View"**.
+- Click **"Aperçu T-Shirt"**.
 - A window will pop up showing a T-Shirt graphic.
 - Your current design layout will be overlaid on the chest area of the T-Shirt to give you a size reference.
 
 ### 4. Export PDF
-- Click **"Export PDF"**.
+- Click **"Exporter en PDF"**.
 - Choose a save location.
-- **Result**: A high-resolution A4 PDF.
+- **Result**: A high-resolution **Letter (8.5 x 11 inches)** PDF.
 - **Important**: The colors are **INVERTED** (Negative) automatically.
     - Dark areas in your design -> Become Clear/White on film (letting light through).
     - Light areas -> Become Black on film (blocking light).
@@ -54,4 +55,4 @@ This application allows you to create SolarFast negative designs on an A4 layout
 
 ## Troubleshooting
 - **Scaling handles**: If handles look too big or small, you can adjust them. Currently, they are a fixed size relative to the image scale.
-- **Export empty**: Ensure your images are within the A4 bounds (the white paper area).
+- **Export empty**: Ensure your images are within the Letter bounds (the white paper area).

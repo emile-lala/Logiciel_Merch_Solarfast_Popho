@@ -20,8 +20,6 @@ def load_processed_image(path):
     """
     try:
         img = Image.open(path)
-        # Convert to Grayscale
-        img = img.convert('L')
         
         # User said "Grayscale to keep detail in the image, but like the backgroud completly white (so inverted completly black)"
         # Standard grayscale is fine. White (255) stays White. Black (0) stays Black.
@@ -32,12 +30,14 @@ def load_processed_image(path):
         # If source has transparency, simple conversion to 'L' might result in black or white depending on background used during conversion.
         # Better: Convert to RGBA, blend with White background, then to L.
         if img.mode in ('RGBA', 'LA') or (img.mode == 'P' and 'transparency' in img.info):
-            background = Image.new("L", img.size, 255)
-            # We need to use constituent alpha to composite
-            # Reopen as RGBA to be safe
-            rgba = Image.open(path).convert("RGBA")
-            background.paste(rgba, mask=rgba.split()[3])
-            img = background
+            # Create a white background
+            background = Image.new("RGBA", img.size, (255, 255, 255, 255))
+            # Convert source to RGBA
+            img = img.convert("RGBA")
+            # Composite
+            combined = Image.alpha_composite(background, img)
+            # Now convert to grayscale
+            img = combined.convert('L')
         else:
             # Just L
             img = img.convert('L')

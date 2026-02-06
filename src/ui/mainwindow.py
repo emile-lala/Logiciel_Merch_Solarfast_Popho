@@ -20,26 +20,73 @@ class MainWindow(QMainWindow):
         # Main Layout (Horizontal: Toolbar/Sidebar + Canvas Area)
         main_layout = QHBoxLayout(central_widget)
 
-        # Sidebar
+        from PyQt6.QtWidgets import QGroupBox, QStyle
+
+        # --- Sidebar ---
         sidebar_layout = QVBoxLayout()
+        sidebar_layout.setSpacing(15)
+
+        # Helper to get standard icons
+        def get_icon(standard_pixmap):
+            return self.style().standardIcon(standard_pixmap)
+
+        # 1. Images Group
+        group_images = QGroupBox("Images")
+        layout_images = QVBoxLayout()
         
-        self.btn_import = QPushButton("Importer une Image")
-        self.btn_rotate = QPushButton("Pivoter le Papier")
-        self.btn_rotate_img = QPushButton("Pivoter l'Image (90°)")
-        self.btn_add_page = QPushButton("Ajouter une Page")
-        self.btn_remove_page = QPushButton("Supprimer la Page")
+        self.btn_import = QPushButton("Importer")
+        self.btn_import.setIcon(get_icon(QStyle.StandardPixmap.SP_DialogOpenButton))
+        
+        self.btn_rotate_img = QPushButton("Pivoter (90°)")
+        self.btn_rotate_img.setIcon(get_icon(QStyle.StandardPixmap.SP_BrowserReload))
+        
+        self.btn_delete_img = QPushButton("Supprimer")
+        self.btn_delete_img.setIcon(get_icon(QStyle.StandardPixmap.SP_TrashIcon))
+        
+        layout_images.addWidget(self.btn_import)
+        layout_images.addWidget(self.btn_rotate_img)
+        layout_images.addWidget(self.btn_delete_img)
+        group_images.setLayout(layout_images)
+        
+        # 2. Pages Group
+        group_pages = QGroupBox("Pages / Papier")
+        layout_pages = QVBoxLayout()
+        
+        self.btn_add_page = QPushButton("Ajouter Page")
+        self.btn_add_page.setIcon(get_icon(QStyle.StandardPixmap.SP_FileIcon))
+        
+        self.btn_remove_page = QPushButton("Supprimer Page")
+        self.btn_remove_page.setIcon(get_icon(QStyle.StandardPixmap.SP_DialogDiscardButton))
+        
+        self.btn_rotate = QPushButton("Orientation")
+        # No perfect icon for "Rotate Paper", maybe SP_BrowserReload or SP_CommandLink
+        self.btn_rotate.setIcon(get_icon(QStyle.StandardPixmap.SP_BrowserReload))
+
+        layout_pages.addWidget(self.btn_add_page)
+        layout_pages.addWidget(self.btn_remove_page)
+        layout_pages.addWidget(self.btn_rotate)
+        group_pages.setLayout(layout_pages)
+        
+        # 3. Export Group
+        group_export = QGroupBox("Validation")
+        layout_export = QVBoxLayout()
+        
         self.btn_mockup = QPushButton("Aperçu T-Shirt")
-        self.btn_export = QPushButton("Exporter en PDF")
+        self.btn_mockup.setIcon(get_icon(QStyle.StandardPixmap.SP_DesktopIcon))
+        
+        self.btn_export = QPushButton("Exporter PDF")
+        self.btn_export.setIcon(get_icon(QStyle.StandardPixmap.SP_DialogSaveButton))
+        
+        layout_export.addWidget(self.btn_mockup)
+        layout_export.addWidget(self.btn_export)
+        group_export.setLayout(layout_export)
 
-        sidebar_layout.addWidget(self.btn_import)
-        sidebar_layout.addWidget(self.btn_rotate)
-        sidebar_layout.addWidget(self.btn_rotate_img)
-        sidebar_layout.addWidget(self.btn_add_page)
-        sidebar_layout.addWidget(self.btn_remove_page)
-        sidebar_layout.addWidget(self.btn_mockup)
-        sidebar_layout.addWidget(self.btn_export)
-
-        sidebar_layout.addStretch() # Push buttons to top
+        # Add groups to sidebar
+        sidebar_layout.addWidget(group_images)
+        sidebar_layout.addWidget(group_pages)
+        sidebar_layout.addWidget(group_export)
+        
+        sidebar_layout.addStretch() # Push everything up
 
         # Canvas Area (Tabs)
         from PyQt6.QtWidgets import QTabWidget
@@ -59,6 +106,7 @@ class MainWindow(QMainWindow):
         self.btn_export.clicked.connect(self.export_pdf)
         self.btn_rotate.clicked.connect(self.rotate_paper)
         self.btn_rotate_img.clicked.connect(self.rotate_image)
+        self.btn_delete_img.clicked.connect(self.delete_image)
         self.btn_add_page.clicked.connect(self.add_new_page)
         self.btn_remove_page.clicked.connect(self.remove_current_page)
         
@@ -105,6 +153,14 @@ class MainWindow(QMainWindow):
                 for item in items:
                     current_rotation = item.rotation()
                     item.setRotation(current_rotation + 90)
+
+    def delete_image(self):
+        canvas = self.current_canvas
+        if canvas:
+            items = canvas.scene.selectedItems()
+            if items:
+                for item in items:
+                    canvas.scene.removeItem(item)
 
     def import_image(self):
         canvas = self.current_canvas
