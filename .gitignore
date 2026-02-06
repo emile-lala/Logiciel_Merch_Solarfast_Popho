@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual Environment
+venv/
+env/
+
+# Mac / System
+.DS_Store
+
+# IDEs
+.vscode/
+.idea/
+
+# PyInstaller / Build
+build/
+dist/
+*.spec
+
+# Application Output
+solarfast_negative.pdf
+*.pdf
